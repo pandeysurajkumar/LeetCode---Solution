@@ -3,27 +3,32 @@ public:
     bool lemonadeChange(vector<int>& bills) {
         int five = 0;
         int ten = 0;
+        int twenty = 0;
         for(int i=0;i<bills.size();i++)
         {
-            if(bills[i] == 5) five++;
+            if(bills[i] == 5)
+            {
+                five = five + 1;
+            }
             else if(bills[i] == 10)
             {
-                if(five)
+                if(five > 0)
                 {
-                    five--;
-                    ten++;
+                    five = five - 1;
+                    ten = ten + 1;
                 }
                 else{
                     return false;
                 }
             }
             else{
-                if(five && ten)
+                if(ten > 0 && five > 0)
                 {
-                    ten--;
-                    five--;
+                    ten = ten - 1;
+                    five = five - 1;
+                    twenty = twenty + 1;
                 }
-                else if(five>=3)
+                else if(five > 2)
                 {
                     five = five - 3;
                 }
